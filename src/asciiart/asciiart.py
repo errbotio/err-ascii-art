@@ -6,6 +6,9 @@ class AsciiArt(BotPlugin):
     """Ascii Art related commands."""
 
     @botcmd
-    def big(self, mess, args):
+    def big(self, mess, args: str) -> str:
         """Generates a big version of what you want to say."""
-        return "```\n" + Figlet(font="slant").renderText(args) + "\n```"
+        if not args.strip():
+            return "Please provide some text to render."
+        rendered = Figlet(font="slant").renderText(args)
+        return f"```\n{rendered}\n```"
