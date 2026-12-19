@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "errbot-plugin-ascii-art"
+version = "0.1.0"
+description = "Errbot plugin to render text as ASCII art."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pyfiglet>=1.0.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "errbot>=6.2.1",
+    "pre-commit>=4.0",
+    "pytest>=9.0",
+    "ruff>=0.15.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/errbotio/err-ascii-art"
+Repository = "https://github.com/errbotio/err-ascii-art"
+
+[project.entry-points."errbot.plugins"]
+asciiart = "asciiart:AsciiArt"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+asciiart = ["*.plug"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]

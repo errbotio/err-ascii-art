@@ -7,3 +7,6 @@ Description = Make what you say big !
 
 [Python]
 Version = 3
+
+[Errbot]
+min = 6.1.0
